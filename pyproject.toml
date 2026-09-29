@@ -4,7 +4,10 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "jax>=0.11.2",
+    "pyroki",
+]
 
 [project.scripts]
 kinematics-sim = "kinematics_sim:main"
@@ -12,3 +15,11 @@ kinematics-sim = "kinematics_sim:main"
 [build-system]
 requires = ["uv_build>=0.12.9,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.uv.workspace]
+members = [
+    "vendor/pyroki",
+]
+
+[tool.uv.sources]
+pyroki = { workspace = true, editable = true }
