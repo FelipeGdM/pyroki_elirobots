@@ -21,5 +21,9 @@ members = [
     "vendor/pyroki",
 ]
 
+[tool.pyright]
+reportMissingTypeStubs = false
+reportUnknownMemberType = false
+
 [tool.uv.sources]
 pyroki = { workspace = true, editable = true }
