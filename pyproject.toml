@@ -24,6 +24,7 @@ members = [
 [tool.pyright]
 reportMissingTypeStubs = false
 reportUnknownMemberType = false
+reportUnknownVariableType = false
 
 [tool.uv.sources]
 pyroki = { workspace = true, editable = true }
