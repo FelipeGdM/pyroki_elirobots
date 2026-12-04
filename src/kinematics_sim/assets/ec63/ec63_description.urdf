@@ -253,7 +253,8 @@
     </link>
 
     <joint name="claw_joint" type="fixed">
-        <origin xyz="0 0 0.034" rpy="0 0 0" />
+        <!-- <origin xyz="0 0 0.012" rpy="1.57 1.57 0" /> -->
+        <origin xyz="0 0 0.019" rpy="1.5707963 1.5707963 0" />
         <parent link="flan" />
         <child link="claw_base" />
     </joint>
@@ -339,7 +340,8 @@
     </joint>
 
     <!-- FIXME: Define claw tool center point -->
-    <!-- <link name="claw_tcp_link">
+    <!-- Nunbers are just guesses right now -->
+    <link name="claw_tcp_link">
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0" />
             <geometry>
@@ -349,12 +351,12 @@
                 <color rgba="1.0 0.0 0.0 1" />
             </material>
         </visual>
-    </link> -->
-    <link name="claw_tcp_link" />
+    </link>
+    <!-- <link name="claw_tcp_link" /> -->
     <joint name="claw_tcp_joint" type="fixed">
         <!-- <origin rpy="0 0 0" xyz="0 0 0.066" /> -->
-        <origin rpy="0 0 0" xyz="0 0 0.109" />
-        <parent link="flan" />
+        <origin rpy="0 0 0" xyz="0 0 0.075" />
+        <parent link="claw_base" />
         <child link="claw_tcp_link" />
     </joint>
 </robot>
