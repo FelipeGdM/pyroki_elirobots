@@ -5,8 +5,13 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "flax>=0.12.12",
+    "gymnasium>=1.4.0",
     "jax>=0.11.2",
+    "jaxtyping>=0.3.11",
+    "matplotlib>=3.11.2",
     "pyroki",
+    "typeguard>=4.6.0",
 ]
 
 [project.scripts]
@@ -17,14 +22,19 @@ requires = ["uv_build>=0.12.9,<0.13.0"]
 build-backend = "uv_build"
 
 [tool.uv.workspace]
-members = [
-    "vendor/pyroki",
-]
+members = ["vendor/pyroki"]
 
 [tool.pyright]
 reportMissingTypeStubs = false
 reportUnknownMemberType = false
 reportUnknownVariableType = false
+reportExplicitAny = false
+
+[tool.ruff.lint]
+ignore = ["UP037"]
+
+[dependency-groups]
+dev = ["basedpyright>=1.40.2"]
 
 [tool.uv.sources]
 pyroki = { workspace = true, editable = true }
