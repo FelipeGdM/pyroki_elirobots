@@ -10,6 +10,7 @@ dependencies = [
     "jax>=0.11.2",
     "jaxtyping>=0.3.11",
     "matplotlib>=3.11.2",
+    # "pyroki",
     "pyroki",
     "typeguard>=4.6.0",
 ]
@@ -21,8 +22,8 @@ kinematics-sim = "kinematics_sim:main"
 requires = ["uv_build>=0.12.9,<0.13.0"]
 build-backend = "uv_build"
 
-[tool.uv.workspace]
-members = ["vendor/pyroki"]
+# [tool.uv.workspace]
+# members = ["vendor/pyroki"]
 
 [tool.pyright]
 reportMissingTypeStubs = false
@@ -37,4 +38,4 @@ ignore = ["UP037"]
 dev = ["basedpyright>=1.40.2"]
 
 [tool.uv.sources]
-pyroki = { workspace = true, editable = true }
+pyroki = { git = "https://github.com/chungmin99/pyroki.git" }
