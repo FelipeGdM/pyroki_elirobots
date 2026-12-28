@@ -11,6 +11,7 @@ dependencies = [
     "jaxtyping>=0.3.11",
     "matplotlib>=3.11.2",
     # "pyroki",
+    "pyglet<2",
     "pyroki",
     "typeguard>=4.6.0",
 ]
@@ -33,6 +34,12 @@ reportExplicitAny = false
 
 [tool.ruff.lint]
 ignore = ["UP037"]
+
+[tool.ruff]
+line-length = 128
+
+[tool.ruff.lint.pycodestyle]
+max-line-length = 128
 
 [dependency-groups]
 dev = ["basedpyright>=1.40.2"]
