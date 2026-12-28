@@ -31,8 +31,8 @@ class WorldState:
     def build_new(num_robots: int, num_joints: int, num_blocks: int):
         return WorldState(
             robots=jnp.zeros(shape=(num_robots, num_joints)),
-            robots_base_link=jnp.zeros(shape=(num_robots, SE3_SIZE)).at[:, 7].set(1),
-            blocks=jnp.zeros(shape=(num_blocks, SE3_SIZE)).at[:, 7].set(1),
+            robots_base_link=jnp.zeros(shape=(num_robots, SE3_SIZE)).at[:, 3].set(1),
+            blocks=jnp.zeros(shape=(num_blocks, SE3_SIZE)).at[:, 3].set(1),
             grabbed_blocks=jnp.full(
                 shape=(num_robots,),
                 fill_value=NO_BLOCK,

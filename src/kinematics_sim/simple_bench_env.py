@@ -24,7 +24,7 @@ from typeguard import check_type
 from yourdfpy.urdf import URDF
 
 from kinematics_sim.utils.render import build_scene, decode_png, draw, sync_robot, write_image
-from kinematics_sim.utils.types import (
+from kinematics_sim.utils.types_definition import (
     # BlocksStateType,
     # GrabbedBlocksRecordType,
     # RobotsStateType,
