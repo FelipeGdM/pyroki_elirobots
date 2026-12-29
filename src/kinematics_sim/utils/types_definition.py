@@ -20,15 +20,15 @@ GrabbedBlocksRecordType = Int32[jax.Array, "num_robots"]
 RGBImage = npt.NDArray[np.uint8]  # shape (H, W, 3)
 
 
-@struct.dataclass
-class WorldState:
+class WorldState(struct.PyTreeNode):
     robots: RobotsStateType
     robots_base_link: RobotsBaseLinkPosType
     blocks: BlocksStateType
     grabbed_blocks: GrabbedBlocksRecordType
 
+    @jax.jit
     @staticmethod
-    def build_new(num_robots: int, num_joints: int, num_blocks: int):
+    def build_new(num_robots: int, num_joints: int, num_blocks: int) -> WorldState:
         return WorldState(
             robots=jnp.zeros(shape=(num_robots, num_joints)),
             robots_base_link=jnp.zeros(shape=(num_robots, SE3_SIZE)).at[:, 3].set(1),
@@ -40,25 +40,9 @@ class WorldState:
             ),
         )
 
-    def reset(self):
+    @jax.jit
+    def reset(self) -> WorldState:
         num_robots = self.robots.shape[0]
         num_joints = self.robots.shape[1]
         num_blocks = self.blocks.shape[0]
         return WorldState.build_new(num_robots, num_joints, num_blocks)
-
-    # @jax.jit
-    @staticmethod
-    def partial_update(
-        data: WorldState,
-        *,
-        robots: RobotsStateType | None = None,
-        robots_base_link: RobotsBaseLinkPosType | None = None,
-        blocks: BlocksStateType | None = None,
-        grabbed_blocks: GrabbedBlocksRecordType | None = None,
-    ):
-        return WorldState(
-            robots=robots if robots is not None else data.robots,
-            robots_base_link=robots_base_link if robots_base_link is not None else data.robots_base_link,
-            blocks=blocks if blocks is not None else data.blocks,
-            grabbed_blocks=grabbed_blocks if grabbed_blocks is not None else data.grabbed_blocks,
-        )

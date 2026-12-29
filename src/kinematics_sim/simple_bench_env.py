@@ -63,7 +63,7 @@ def _compute_new_world_state(
 
     blocks_state = jnp.array([[0.1, 0, 0.1, 1, 0, 0, 0]])
 
-    return WorldState.partial_update(data=world_state, robots=robot_state, blocks=blocks_state)
+    return world_state.replace(robots=robot_state, blocks=blocks_state)
 
 
 class SimpleBenchEnv(gym.Env):
