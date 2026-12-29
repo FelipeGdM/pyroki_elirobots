@@ -3,6 +3,7 @@
         "tamasfe.even-better-toml",
         "charliermarsh.ruff",
         "ms-python.python",
-        "detachhead.basedpyright"
+        "detachhead.basedpyright",
+        "njpwerner.autodocstring"
     ]
 }
