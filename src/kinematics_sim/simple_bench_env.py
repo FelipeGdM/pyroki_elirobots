@@ -10,6 +10,7 @@ from typing import Any, Literal, SupportsFloat, cast, override
 import gymnasium as gym
 import jax
 import jax.numpy as jnp
+import jaxlie
 import numpy as np
 import pyroki as pk
 import trimesh
@@ -28,6 +29,7 @@ from kinematics_sim.utils.types_definition import (
     # BlocksStateType,
     # GrabbedBlocksRecordType,
     # RobotsStateType,
+    NO_BLOCK,
     WorldState,
 )
 from kinematics_sim.utils.utils import block_name_from_id, load_urdf, pose_matrix
@@ -55,15 +57,43 @@ IMAGE_SIZE = (640, 480)
 
 @jax.jit
 def _compute_new_world_state(
+    robot: pk.Robot,
     world_state: WorldState,
     action: Float32[jax.Array, "..."],
-    joints_limits: Float32[jax.Array, "..."] | float,
+    joints_limits: Float32[jax.Array, "..."] | float = 1,
 ) -> WorldState:
+
+    ###############################################################################################################
+    # Compute robots' state
+    ###############################################################################################################
+
     robot_state = world_state.robots + joints_limits * action
 
-    blocks_state = jnp.array([[0.1, 0, 0.1, 1, 0, 0, 0]])
+    ###############################################################################################################
+    # Compute blocks' state
+    ###############################################################################################################
 
-    return world_state.replace(robots=robot_state, blocks=blocks_state)
+    # End-effector pose of every robot in pyroki's [w, x, y, z, tx, ty, tz] order.
+    ee_index = robot.links.names.index("claw_tcp_link")
+    ee_fk = robot.forward_kinematics(robot_state)[:, ee_index, :]
+    ee_se3 = jaxlie.SE3.from_rotation_and_translation(jaxlie.SO3(ee_fk[:, :4]), ee_fk[:, 4:])
+
+    # WorldState SE3 poses are stored as [w, x, y, z, tx, ty, tz] (pyroki order).
+    base = world_state.grabbed_blocks.base_transform
+    base_se3 = jaxlie.SE3.from_rotation_and_translation(jaxlie.SO3(base[:, :4]), base[:, 4:])
+
+    # The blocks' pose is attached to the robot's ende effector, so its new pose is the composition of the its pose
+    # in the end effector's reference and the pose of the end effector itself
+    block_se3 = ee_se3 @ base_se3
+    new_blocks = jnp.concatenate([block_se3.rotation().wxyz, block_se3.translation()], axis=-1)
+
+    blocks = world_state.blocks
+    block_ids = world_state.grabbed_blocks.block_id
+    # Route NO_BLOCK updates out of bounds so ``mode="drop"`` ignores them.
+    index = jnp.where(block_ids != NO_BLOCK, block_ids, blocks.shape[0])
+    blocks = blocks.at[index].set(new_blocks, mode="drop")
+
+    return world_state.replace(robots=robot_state, blocks=blocks)
 
 
 class SimpleBenchEnv(gym.Env):
@@ -129,7 +159,6 @@ class SimpleBenchEnv(gym.Env):
 
         if self.render_mode == "rgb_array":
             base_transform = pose_matrix(np.asarray(self.world_state.robots_base_link[0], dtype=np.float32))
-            print(f"{base_transform=}")
 
             self.scene = build_scene(
                 self._robot_urdf,
@@ -198,7 +227,7 @@ class SimpleBenchEnv(gym.Env):
         # 2. Check if released blocks are in valid positions
 
         # 3. Update objects positions
-        self.world_state = _compute_new_world_state(self.world_state, action, 1)
+        self.world_state = _compute_new_world_state(self._robot, self.world_state, action)
 
         # 4. Check collisions
 

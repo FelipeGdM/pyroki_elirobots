@@ -16,9 +16,9 @@ def block_name_from_id(id: int) -> str:
 
 
 def pose_matrix(se3: np.ndarray) -> np.ndarray:
-    """Build a 4x4 matrix from a ``[tx, ty, tz, w, x, y, z]`` pose."""
-    matrix = np.asarray(cast(np.ndarray, tf.quaternion_matrix(se3[3:])), dtype=np.float32)
-    matrix[:3, 3] = se3[:3]
+    """Build a 4x4 matrix from a ``[w, x, y, z, tx, ty, tz]`` pose."""
+    matrix = np.asarray(cast(np.ndarray, tf.quaternion_matrix(se3[:4])), dtype=np.float32)
+    matrix[:3, 3] = se3[4:]
     return matrix
 
 
