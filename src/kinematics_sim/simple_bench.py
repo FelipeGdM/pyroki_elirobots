@@ -78,7 +78,7 @@ def main() -> None:
     urdf_vis = ViserUrdf(server, urdf, root_node_name="/robot")
 
     # seed_position = np.array([0, -np.pi / 2, 0, 0, 0, 0, 0, 0])
-    seed_position = np.array([0, 0, 0, 0, 0, 0, 0, 0]).astype(np.float32)
+    seed_position = np.array([0, 0, 0, 0, 0, 0, 0]).astype(np.float32)
 
     urdf_vis.update_cfg(seed_position)
 

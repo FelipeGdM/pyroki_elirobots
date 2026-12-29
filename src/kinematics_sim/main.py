@@ -9,7 +9,7 @@ target_position_list = [np.array((i * 1e-3 + 200e-3, 0.0, 200e-3)) for i in rang
 
 target_wxyz = np.array((0, 1, 0, 0))
 
-upward_position = np.zeros((8,))
+upward_position = np.zeros((7,))
 upward_position[1] = -np.pi / 2
 
 
@@ -45,12 +45,12 @@ joints_reg = np.array(
 )
 
 _ = plt.subplot(211)
-_ = plt.plot(joints_two_steps, label=["J1", "J2", "J3", "J4", "J5", "J6", "J7", "J8"])
+_ = plt.plot(joints_two_steps, label=["J1", "J2", "J3", "J4", "J5", "J6", "J7"])
 _ = plt.title("Two step procedure")
 _ = plt.legend()
 
 _ = plt.subplot(212)
-_ = plt.plot(joints_reg, label=["J1", "J2", "J3", "J4", "J5", "J6", "J7", "J8"])
+_ = plt.plot(joints_reg, label=["J1", "J2", "J3", "J4", "J5", "J6", "J7"])
 _ = plt.title("Regularization")
 _ = plt.legend()
 

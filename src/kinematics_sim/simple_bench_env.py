@@ -125,6 +125,8 @@ class SimpleBenchEnv(gym.Env):
             self._block_count,
         )
 
+        print(f"{self._robot.joints.num_actuated_joints=}")
+
         # Define what the agent can observe
         # Dict space gives us structured, human-readable observations
         self.observation_space: gym.spaces.Space[dict[str, gym.spaces.Space[Any]]] = gym.spaces.Dict(
@@ -303,7 +305,7 @@ if __name__ == "__main__":
     env = SimpleBenchEnv(robot_urdf, render_mode="rgb_array", block_count=1)
 
     # action = jnp.ones((8,)) * 0.1
-    action = jnp.zeros(8).at[1].set(-1)
+    action = jnp.zeros(7).at[1].set(-1)
 
     _ = env.reset()
 

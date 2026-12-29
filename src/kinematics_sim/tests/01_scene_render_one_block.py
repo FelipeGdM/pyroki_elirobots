@@ -7,7 +7,7 @@ from kinematics_sim.tests.common import create_results_dir
 TEST_NAME = Path(__file__).stem
 
 NUM_ROBOTS = 1
-NUM_JOINTS = 8
+NUM_JOINTS = 7
 NUM_BLOCKS = 1
 
 
@@ -28,7 +28,7 @@ def run_test():
     )
 
     # action = jnp.ones((8,)) * 0.1
-    action = jnp.zeros(8).at[1].set(-1)
+    action = jnp.zeros(7).at[1].set(-1)
 
     _ = env.reset()
 

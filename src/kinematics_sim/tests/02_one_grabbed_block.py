@@ -15,7 +15,7 @@ from kinematics_sim.utils.utils import load_urdf
 TEST_NAME = Path(__file__).stem
 
 NUM_ROBOTS = 1
-NUM_JOINTS = 8
+NUM_JOINTS = 7
 NUM_BLOCKS = 1
 
 
@@ -30,8 +30,6 @@ def run_test():
     ee_index = robot.links.names.index("claw_tcp_link")
 
     ee_fk = robot.forward_kinematics(jnp.zeros((NUM_ROBOTS, NUM_JOINTS)))[:, ee_index, :]
-
-    print(f"{ee_fk=}")
 
     env = SimpleBenchEnv(robot_urdf, render_mode="rgb_array", block_count=1)
 
@@ -50,7 +48,7 @@ def run_test():
     )
 
     # action = jnp.ones((8,)) * 0.1
-    action = jnp.zeros(8).at[1].set(-0.5)
+    action = jnp.zeros(7).at[1].set(-0.5)
 
     _ = env.reset()
 
