@@ -181,11 +181,19 @@ class SimpleBenchEnv(gym.Env):
 
     @world_state.setter
     def world_state(self, new_value: WorldState):
+        """Updates the internal state of the world
+
+        This function should not be called directly, the intended way of updating the world is
+        calling step()
+
+        Args:
+            new_value (WorldState): The desired new world state
+        """
         self._world_state = new_value
 
     @property
     def world_obs(self):
-        return serialization.to_state_dict(self._world_state)
+        return serialization.to_state_dict(self.world_state)
 
     def _get_world_info(self):
         return {"block_size": self._block_size}
